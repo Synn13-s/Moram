@@ -79,3 +79,12 @@ removePasswordBtn.addEventListener('click', (e) => {
   localStorage.removeItem('recoveryCode')
   alert('Password deleted!')
 })
+
+const resetDataBtn = document.getElementById('resetDataBtn')
+resetDataBtn.addEventListener('click', (e) => {
+  if (confirm('Are you sure you want to delete ALL your data? This cannot be undone!')) {
+    localStorage.clear()
+    sessionStorage.clear()
+    location.reload()
+  }
+})

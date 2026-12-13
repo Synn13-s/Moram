@@ -398,3 +398,15 @@ body.dark-mode #lockScreen {
 #moodChart {
   margin-top: 0;
 }
+
+#resetDataBtn {
+  padding: 10px;
+  background-color: red;
+  border-radius: 10px;
+  color: black;
+  border-color: black;
+}
+
+#dangerTitle {
+  margin-top: 50px;
+}
