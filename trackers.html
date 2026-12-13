@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moram</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <div id="navBar">
+      <h1 class="appTitle">Moram</h1>
+   <div id="links">
+      <h2 class="journalTitle"><a href="index.html">Journal</a></h2>
+      <h2 class="trackersTitle"><a href="trackers.html">Trackers</a></h2>
+      <h2 class="meTitle"><a href="me.html">Me</a></h2>
+      </div>
+    </div>
+    
+    <h2 class="pageTitle">My trackers</h2>
+    <button id="newTrackerBtn">+ New tracker</button>
+    
+    <div id="trackersGrid">
+      
+      <div class="tracker-card" id="moodTrackerCard">
+        <h3 id="moodTrackerTitle">Mood tracker</h3>
+        <input type="date" id="moodDate"/>
+        
+        <div class="mood-buttons">
+          <button class="mood-btn" data-mood='1' id="mood1">😭</button>
+          <button class="mood-btn" data-mood='2' id="mood2">🙁</button>
+          <button class="mood-btn" data-mood='3' id="mood3">😐</button>
+          <button class="mood-btn" data-mood='4' id="mood4">😊</button>
+          <button class="mood-btn" data-mood='5' id="mood5">🤩</button>
+          <div id="moodHistory" class="hidden"></div>
+        </div>
+      
+    </div>
+    
+    <dialog id="newTrackerModal">
+      <form id="newTrackerForm">
+        <h2>New tracker</h2>
+        <input type="text" id="trackerName" placeholder="e.g. sleep, sport, water..." required/>
+        <select id="trackerType"><option value="check">Check off</option><option value="counter">Count</option><option value="rating">Number</option></select>
+        <div id="ratingOptions" class="hidden">
+          <input type="number" id="ratingMin" value="1" placeholder="Min (e.g. 1)"/>
+          <input type="number" id="ratingMax" value="10" placeholder="Max (e.g. 10)"/>
+        </div>
+        <button type="button" id="cancelTrackerBtn">Cancel</button>
+        <button type="submit" id="createTrackerBtn">Create</button>
+      </form>
+    </dialog>
+
+  </div>
+  <script src="lock.js"></script>
+  <script src="trackers.js?v=3"></script>
+</body>
+</html>

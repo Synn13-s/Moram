@@ -1,0 +1,400 @@
+body {
+  font-family: lora;
+  background-color: beige;
+  color: black;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 100px;
+  padding-bottom: 40px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+#navBar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  position: fixed;
+  top: 0px;
+  padding: 10px 25px;
+  background-color: #C0DBFF;
+  width: 100%;
+  left: 0;
+  box-sizing: border-box;
+  z-index: 1000;
+}
+
+.appTitle {
+  
+}
+
+.journalTitle a {
+  color: black;
+  text-decoration: none;
+}
+
+.trackersTitle a {
+  color: black;
+  text-decoration: none;
+}
+
+.meTitle  a {
+color: black;
+text-decoration: none;
+}
+
+#links {
+  display: flex;
+  flex-direction: row;
+  gap: 80px;
+}
+
+#journalForm {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#date {
+  padding: 10px;
+  width: 100px;
+  background-color: #C0DBFF;
+  border-radius: 10px;
+  border-color: black;
+}
+
+#title {
+  min-width: 350px;
+  max-width: 800px;
+}
+
+#text {
+  field-sizing: content;
+  min-height: 50px;
+  min-width: 350px;
+    max-width: 800px;
+}
+
+#savebutton {
+  background-color: #C0DBFF;
+  padding: 10px;
+  border-radius: 10px;
+  border-color: black;
+  color: black;
+}
+
+#entriesList {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.entry-card {
+  padding-left: 5px;
+  box-sizing: border-box;
+  box-shadow: 0 4px 24px rgba(85, 70, 35, 0.18)
+}
+
+.card-buttons {
+  
+}
+
+.edit-btn {
+  background-color: #C0DBFF;
+  color: black;
+  padding: 5px;
+  width: 50px;
+  margin-bottom: 5px;
+  margin-right: 10px;
+  border-radius: 8px;
+  border-color: black;
+}
+
+.delete-btn {
+  background-color: #C0DBFF;
+  color: black;
+  padding: 5px;
+  width: 50px;
+  border-radius: 8px;
+  border-color: black;
+}
+
+#newTrackerBtn {
+  background-color: #C0DBFF;
+  color: black;
+  padding: 10px;
+  border-color: black;
+  border-radius: 10px;
+}
+
+#moodTrackerTitle {
+  margin-top: 70px;
+}
+
+#moodDate {
+  margin-bottom: 20px;
+  padding: 8px;
+  border-radius: 10px;
+  background-color: #C0DBFF;
+  border-color: black;
+}
+
+.mood-buttons button {
+  background-color: #C0DBFF;
+  padding: 6px;
+  border-radius: 10px;
+  width: 50px;
+  border-color: black;
+}
+
+.hidden {
+  display: none;
+}
+
+.tracker-card {
+  box-shadow: 0 4px 24px rgba(85, 70, 35, 0.18);
+  padding-left: 10px;
+  padding-right: 10px;
+  padding-bottom: 10px;
+}
+
+#newTrackerForm {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#trackerName {
+  background-color: #C0DBFF;
+  border-color: black;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+#newTrackerModal {
+  width: 40%;
+  border-radius: 6px;
+}
+
+#trackerType {
+  padding: 12px;
+}
+
+#cancelTrackerBtn {
+  padding: 8px;
+  color: black;
+  border-radius: 10px;
+}
+
+#createTrackerBtn {
+  padding: 8px;
+  background-color: #C0DBFF;
+  border-color: black;
+  color: black;
+  border-radius: 10px;
+}
+
+.delete-tracker {
+  background-color: beige;
+  border: none;
+  color: black;
+  font-size: 20px;
+}
+
+.minus-btn {
+  background-color: #C0DBFF;
+  color: black;
+  padding: 3px;
+  min-width: 35px;
+  border-radius: 10px;
+}
+
+.plus-btn {
+  background-color: #C0DBFF;
+   color: black;
+   padding: 3px;
+   min-width: 35px;
+   border-radius: 10px;
+}
+
+.rating-input {
+  background-color: #C0DBFF;
+}
+
+.rating-val {
+  display: block;
+  border: 1px solid;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 10px;
+  margin-top: 5px;
+  margin-left: 50px;
+}
+
+.rating-val ::before {
+  content: "score: ";
+  font-weight: normal;
+}
+
+.tracker-card {
+  position: relative;
+}
+
+.delete-tracker {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2 rem;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 28px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  background-color: gray;
+  border-radius: 34px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 4px;
+  background-color: #C0DBFF;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+input:checked + .toggle-slider {
+  background-color: #E0EEFF;
+}
+
+input:checked + .toggle-slider::before {
+  transform: translateX(22px);
+}
+
+body.dark-mode {
+  background-color: #070707;
+  color: #f0f0f0;
+}
+
+body.dark-mode .entry-card, body.dark-mode .tracker-card, body.dark-mode #appTitle, body.dark-mode #newTrackerForm {
+  background-color: #1F232B;
+  color: #f0f0f0;
+}
+
+body.dark-mode #navBar {
+  background-color: #000640;
+  color: white;
+}
+
+body.dark-mode .journalTitle a, body.dark-mode .trackersTitle a, body.dark-mode .meTitle a {
+  color: white;
+}
+
+#lockScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  color: black;
+  background-color: beige;
+}
+
+body.dark-mode #lockScreen {
+  background-color: #070707;
+  opacity: 1;
+  color: #f0f0f0;
+}
+
+#lockScreen input {
+  background-color: #ffffff;
+  color: #000000;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+#unlockBtn {
+  padding: 10px;
+  border-radius: 10px;
+  background-color: #C0DBFF;
+  color: black;
+}
+
+#forgotBtn {
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+  color: grey;
+  margin-right: 10%;
+}
+
+.entry-card p {
+  white-space: pre-wrap;
+}
+
+#savePasswordBtn {
+  padding: 8px;
+  border-radius: 10px;
+  background-color: #C0DBFF;
+  color: black;
+  border-color: black;
+}
+
+#removePasswordBtn {
+  padding: 8px;
+  border-radius: 10px;
+  color: black;
+  border-color: #E9E9EA;
+}
+
+#newPassword {
+  padding: 8px;
+  border-radius: 10px;
+}
+
+.me-card {
+  margin-top: 60px;
+}
+
+.explanation {
+  margin-top: 4px;
+}
+
+#passwordTitle {
+  margin-bottom: 0;
+}
+
+#statsTitle {
+  margin-bottom: 10px;
+}
+
+#moodChart {
+  margin-top: 0;
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moram</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    
+    <div id="navBar">
+      <h1 class="appTitle">Moram</h1>
+   <div id="links">
+      <h2 class="journalTitle"><a href="index.html">Journal</a></h2>
+      <h2 class="trackersTitle"><a href="trackers.html">Trackers</a></h2>
+      <h2 class="meTitle"><a href="me.html">Me</a></h2>
+      </div>
+    </div>
+    
+    <main>
+      <h2>New journal entry</h2>
+      <form id="journalForm">
+        <label for="date">Date</label>
+        <input type="date" id="date" required/>
+        <label for="title">Title</label>
+        <input type="text" id="title" placeholder="Give your day a name..." required/>
+        <label for="text">Story</label>
+        <textarea id="text" placeholder="Describe your day..." required></textarea>
+        <button type="submit" id="savebutton">Save</button>
+      </form>
+      <section id="entriesList"></section>
+    </main>
+    
+  </div>
+  <script src="lock.js"></script>
+  <script src="script.js?v=3"></script>
+</body>
+</html>
