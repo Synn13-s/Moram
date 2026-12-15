@@ -59,3 +59,14 @@ journalForm.addEventListener('submit', function(event) {
 })
  displayEntries()
  
+ const emojiBtn = document.getElementById('emojiBtn')
+ const emojiPicker = document.getElementById('emojiPicker')
+ 
+ emojiBtn.addEventListener('click', (e) => {
+ emojiPicker.classList.toggle('hidden')
+   })
+   
+   emojiPicker.addEventListener('emoji-click', (e) => {
+     text.value += e.detail.unicode
+     text.focus()
+   })

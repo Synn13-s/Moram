@@ -410,3 +410,36 @@ body.dark-mode #lockScreen {
 #dangerTitle {
   margin-top: 50px;
 }
+
+#emoji-picker {
+margin-top: 10px;
+}
+
+#emojiBtn {
+  background: none;
+  border: none;
+  color: black;
+  font-size: 20px;
+  margin-left: -93%;
+}
+
+.choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choice-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background-color: #f4f4f4;
+  cursor: pointer;
+}
+
+.choice-btn.selected {
+  background-color: #4a90e2;
+  color: white;
+  border-color: #4a90e2;
+  font-weight: bold;
+}

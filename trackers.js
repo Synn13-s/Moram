@@ -49,6 +49,13 @@ moodButtons.forEach(btn => {
    const ratingMin = document.getElementById('ratingMin')
    const ratingMax = document.getElementById('ratingMax')
    
+   const choiceOptions = document.getElementById('choiceOptions')
+   const option1 = document.getElementById('option1')
+   const option2 = document.getElementById('option2')
+   const option3 = document.getElementById('option3')
+   const option4 = document.getElementById('option4')
+   const option5 = document.getElementById('option5')
+   
    newTrackerBtn.addEventListener('click', (e) => {
      newTrackerModal.showModal()
    })
@@ -60,9 +67,17 @@ moodButtons.forEach(btn => {
     trackerType.addEventListener('change', (e) => {
       if (trackerType.value === 'rating') {
         ratingOptions.classList.remove('hidden')
+        choiceOptions.classList.add('hidden')
       }
+      
+      else if (trackerType.value === 'choice') {
+        choiceOptions.classList.remove('hidden')
+        ratingOptions.classList.add('hidden')
+      }
+      
       else {
         ratingOptions.classList.add('hidden')
+        choiceOptions.classList.add('hidden')
       }
     })
     
@@ -70,11 +85,13 @@ moodButtons.forEach(btn => {
     
     newTrackerForm.addEventListener('submit', (e) => {
       e.preventDefault()
-      const newTracker = { id: Date.now(), name: trackerName.value, type: trackerType.value, value: 0, min: ratingMin.value, max: ratingMax.value}
+      const newTracker = { id: Date.now(), name: trackerName.value, type: trackerType.value, value: 0, min: ratingMin.value, max: ratingMax.value, choices: [option1.value, option2.value, option3.value, option4.value, option5.value], entries: []}
       customTrackers.push(newTracker)
       localStorage.setItem('customTrackers', JSON.stringify(customTrackers))
       renderTracker(newTracker)
       newTrackerForm.reset()
+      choiceOptions.classList.add('hidden')
+      ratingOptions.classList.add('hidden')
       newTrackerModal.close()
     })
     
@@ -82,6 +99,7 @@ moodButtons.forEach(btn => {
       const card = document.createElement('div')
       card.classList.add('tracker-card')
       let controlsHTML = ''
+     
       if (tracker.type === 'counter') {
         controlsHTML = `
         <button class="minus-btn">-</button>
@@ -100,12 +118,22 @@ moodButtons.forEach(btn => {
         <input type="range" class="rating-input" min="${tracker.min}" max="${tracker.max}" value="${tracker.value || tracker.min}"/>
         <span>${tracker.max}</span>
         <span class="rating-val">${tracker.value || tracker.min || 1}</span>`
-        
+         }
+    
+       else if (tracker.type === 'choice') {
+        const buttons = (tracker.choices || [])
+          .filter(opt => opt.trim() !== '')
+          .map(opt => `<button type="button" class="choice-btn ${tracker.value === opt ? 'selected' : ''}">${opt}</button>`)
+          .join('');
+        controlsHTML = `<div class="choice-group">${buttons}</div>`;
       }
+      
       card.innerHTML = `
-      <h3>${tracker.name}</h3>
+      <h3 class="tracker-title">${tracker.name} ▾</h3>
       ${controlsHTML}
-      <button class="delete-tracker">×</button>`
+      <button class="delete-tracker">×</button>
+      <ul class="tracker-history hidden"></ul>
+      `
       trackersGrid.appendChild(card)
       const deleteBtn = card.querySelector('.delete-tracker')
       deleteBtn.addEventListener('click', (e) => {
@@ -137,9 +165,7 @@ moodButtons.forEach(btn => {
             tracker.value = checkInput.checked
             localStorage.setItem('customTrackers', JSON.stringify(customTrackers))
           })
-        }
-        
-        else if (tracker.type === 'rating') {
+        } else if (tracker.type === 'rating') {
           const ratingInput = card.querySelector('.rating-input')
           const ratingVal = card.querySelector('.rating-val')
           ratingInput.addEventListener('input', (e) => {
@@ -148,6 +174,43 @@ moodButtons.forEach(btn => {
             localStorage.setItem('customTrackers', JSON.stringify(customTrackers))
             
           })
+        
+        } else if (tracker.type === 'choice') {
+          const choiceBtns = card.querySelectorAll('.choice-btn');
+          choiceBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+              choiceBtns.forEach(b => b.classList.remove('selected'));
+              btn.classList.add('selected');
+              tracker.value = btn.textContent;
+              if (!tracker.entries) tracker.entries = []
+              const today = new Date().toLocaleDateString()
+                tracker.entries.push({ choice: btn.textContent, date: today })
+                updateHistory();
+              localStorage.setItem('customTrackers', JSON.stringify(customTrackers));
+            });
+          });
         }
+        const titleEl = card.querySelector('.tracker-title');
+        const historyEl = card.querySelector('.tracker-history');
+
+        function updateHistory() {
+          const entries = tracker.entries || [];
+          if (entries.length === 0) {
+            historyEl.innerHTML = '<li>No entries yet</li>';
+          } else {
+            historyEl.innerHTML = entries
+              .slice()
+              .reverse()
+              .map(item => `<li>${item.date}: <strong>${item.choice}</strong></li>`)
+              .join('');
+          }
+        }
+
+        updateHistory();
+
+        titleEl.addEventListener('click', () => {
+          historyEl.classList.toggle('hidden');
+        });
+        
     }
      customTrackers.forEach(renderTracker)
